@@ -151,10 +151,49 @@ public class MainTest {
     //similarity method test cases:
     @Test
     public void S1() {
-        //identical vectors, non-empty HTs
-        Main main = new Main();
+        //two identical HTs with same words and weight
+    HT tf1 = new HT();
+    tf1.add("apple", 1.0);
+    tf1.add("banana", 2.0);
 
+    HT tf2 = new HT();
+    tf2.add("apple", 1.0);
+    tf2.add("banana", 2.0);
+
+    Main main = new Main();
+    double sim = main.similarity(tf1, tf2);
+    //allow tiny floating-point error, result = 1.0  
+    assertEquals(1.0, sim, 1e-9);
     }
+
+    @Test
+    public void S2() {
+    HT tf1 = new HT();
+    tf1.add("apple", 1.0);
+    tf1.add("banana", 2.0);
+
+    HT tf2 = new HT();
+    tf2.add("cherry", 3.0);
+    tf2.add("date", 4.0);
+
+    Main main = new Main();
+    double sim = main.similarity(tf1, tf2);
+
+    //No shared words → dot product = 0 → similarity = 0.0
+    assertEquals(0.0, sim, 1e-9);
+    }
+    @Test
+    public void S3() {
+    HT tf1 = new HT();  //empty HTs
+    HT tf2 = new HT();  
+
+    Main main = new Main();
+    double sim = main.similarity(tf1, tf2);
+
+    //mag1 == 0 or mag2 == 0 triggers early return → 0.0
+    assertEquals(0.0, sim, 1e-9);
+    }
+
 
 
     //findSimilar method test cases:
